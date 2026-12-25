@@ -1658,3 +1658,47 @@ document.getElementById("orionBriefingButton")
     };
 
 ORION_CONFIG.version = "0.11 Alpha";
+
+/* ORION V0.12 - WEATHER ENGINE */
+
+async function getOrionWeather() {
+    try {
+        const position = await new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(
+                resolve,
+                reject,
+                { timeout: 10000 }
+            );
+        });
+
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        const url =
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto`;
+
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Weather unavailable");
+
+        const data = await response.json();
+
+        const code = data.current.weather_code;
+
+        const conditions =
+            code === 0 ? "clear skies" :
+            code <= 2 ? "partly cloudy skies" :
+            code === 3 ? "overcast skies" :
+            code <= 48 ? "foggy conditions" :
+            code <= 57 ? "drizzle" :
+            code <= 67 ? "rain" :
+            code <= 77 ? "snow" :
+            code <= 82 ? "rain showers" :
+            code <= 86 ? "snow showers" :
+            "thunderstorms";
+
+        return `Outside, it is currently ${Math.round(data.current.temperature_2m)} degrees Fahrenheit with ${conditions}. Today's high is ${Math.round(data.daily.temperature_2m_max[0])}, with a low of ${Math.round(data.daily.temperature_2m_min[0])}. There is a ${data.daily.precipitation_probability_max[0]} percent chance of precipitation.`;
+
+    } catch (error) {
+        return "Local weather information is currently unavailable, sir.";
+    }
+}
