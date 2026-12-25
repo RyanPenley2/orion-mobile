@@ -1589,3 +1589,70 @@ document.getElementById("orionShutdown").onclick =
 ORION_CONFIG.version = "0.10 Alpha";
 
 showOrionBoot();
+
+/* ORION V0.11 - MORNING BRIEFING */
+
+function generateOrionBriefing() {
+    const now = new Date();
+    const hour = now.getHours();
+
+    const greeting = hour < 12
+        ? "Good morning"
+        : hour < 18
+        ? "Good afternoon"
+        : "Good evening";
+
+    const date = now.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric"
+    });
+
+    const christmas =
+        now.getMonth() === 11 &&
+        now.getDate() === 25;
+
+    return `${greeting}, Mr. Penley.
+    ${christmas ? "Merry Christmas, sir." : ""}
+    Today is ${date}.
+    ${christmas
+        ? "Your primary objective is beginning Phase 2 of Project ORION."
+        : "Your daily briefing is ready."}
+    All systems standing by, sir.`;
+}
+
+const briefingPanel = document.createElement("div");
+briefingPanel.className = "panel";
+
+briefingPanel.innerHTML = `
+    <h3>DAILY BRIEFING</h3>
+    <p id="orionBriefingText">
+        Awaiting briefing request.
+    </p>
+    <button id="orionBriefingButton">
+        ▶ INITIATE BRIEFING
+    </button>
+`;
+
+orionScreens.System.appendChild(briefingPanel);
+
+document.getElementById("orionBriefingButton")
+    .onclick = () => {
+        const briefing = generateOrionBriefing();
+
+        document.getElementById(
+            "orionBriefingText"
+        ).textContent = briefing;
+
+        if ("speechSynthesis" in window) {
+            speechSynthesis.cancel();
+
+            const voice = new SpeechSynthesisUtterance(briefing);
+            voice.lang = "en-AU";
+            voice.rate = 0.9;
+
+            speechSynthesis.speak(voice);
+        }
+    };
+
+ORION_CONFIG.version = "0.11 Alpha";
