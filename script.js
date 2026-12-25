@@ -1524,7 +1524,7 @@ function startOrionBoot() {
     document.getElementById("orionBoot")
       .appendChild(enterButton);
 
-    enterButton.onclick = () => {
+    enterButton.onclick = async () => {enterButton.onclick = () => {
       const overlay =
         document.getElementById("orionBoot");
 
@@ -1549,7 +1549,8 @@ function startOrionBoot() {
       }
 
       
-speak(message + " " + generateOrionBriefing().split("\n").slice(1).join(" ").trim());
+speak(message + " " + generateOrionBriefing().split("\n").slice(1).join(" ").trim() + " " + await getOrionWeather());
+
 
 
       overlay.style.opacity = "0";
