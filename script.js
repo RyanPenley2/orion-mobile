@@ -1548,7 +1548,9 @@ function startOrionBoot() {
         startupButton.remove();
       }
 
-      speak(message);
+      
+speak(message + " " + generateOrionBriefing().split("\n").slice(1).join(" ").trim());
+
 
       overlay.style.opacity = "0";
       overlay.style.pointerEvents = "none";
