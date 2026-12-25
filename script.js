@@ -1524,7 +1524,7 @@ function startOrionBoot() {
     document.getElementById("orionBoot")
       .appendChild(enterButton);
 
-    enterButton.onclick = async () => {enterButton.onclick = () => {
+    enterButton.onclick = async () => {
       const overlay =
         document.getElementById("orionBoot");
 
